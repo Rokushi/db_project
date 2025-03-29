@@ -13,26 +13,6 @@ class MainWindow(QtWidgets.QWidget):
         self.table.button_2.clicked.connect(self.save_selected)
 
         self.show_table()
-        # self.setWindowTitle("Пример QWidget")
-        # self.setGeometry(100, 100, 300, 200)
-
-        # self.second_window = None
-
-        # button_1 = QtWidgets.QPushButton("Добавить пользователя", self)
-        # button_1.clicked.connect(lambda: self.open_second_window(1))
-        #
-        # button_2 = QtWidgets.QPushButton("Отобразить таблицу", self)
-        # button_2.clicked.connect(lambda: self.open_second_window(2))
-        #
-        # button_3 = QtWidgets.QPushButton("Удалить пользователя", self)
-        # button_3.clicked.connect(lambda: self.open_second_window(3))
-
-        # layout = QtWidgets.QVBoxLayout()
-        # layout.addWidget(button_1)
-        # layout.addWidget(button_2)
-        # layout.addWidget(button_3)
-        # self.setLayout(layout)
-
     def update_table(self):
         self.table.table.clearContents()
         self.show_table()
@@ -46,7 +26,6 @@ class MainWindow(QtWidgets.QWidget):
     #                     )
     #                 """)
     #     conn.commit()
-
     def user_insert(self):
         self.add_window = QtWidgets.QWidget()
         name = QtWidgets.QLineEdit(placeholderText = "Введите имя")
@@ -60,7 +39,6 @@ class MainWindow(QtWidgets.QWidget):
         layout.addWidget(confirm_button)
         self.add_window.setLayout(layout)
         self.add_window.show()
-
     def insert_confirm(self, name, age):
         if not (name.text() == "") and not (age.text() == ""):
             cur.execute("INSERT INTO users (name, age) VALUES (%s, %s)", (name.text(), int(age.text())))
@@ -71,7 +49,6 @@ class MainWindow(QtWidgets.QWidget):
         name.clear()
         age.clear()
         self.update_table()
-
     def show_table(self):
 
         cur.execute("SELECT * FROM users")
