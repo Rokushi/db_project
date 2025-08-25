@@ -1,3 +1,5 @@
+import re
+
 import psycopg2
 from PySide6 import QtWidgets
 from UsersTable import Ui_Form
@@ -41,9 +43,12 @@ class MainWindow(QtWidgets.QWidget):
         self.add_window.show()
     def insert_confirm(self, name, age):
         if not (name.text() == "") and not (age.text() == ""):
-            cur.execute("INSERT INTO users (name, age) VALUES (%s, %s)", (name.text(), int(age.text())))
-            conn.commit()
-            print(QtWidgets.QMessageBox.information(None, "Результат", "Пользователь добавлен"))
+            if re.search("^[a-zA-Z]$", name.text()) and re.search("^\d+$", age.text()):
+                cur.execute("INSERT INTO users (name, age) VALUES (%s, %s)", (name.text(), int(age.text())))
+                conn.commit()
+                print(QtWidgets.QMessageBox.information(None, "Результат", "Пользователь добавлен"))
+            else:
+                print(QtWidgets.QMessageBox.information("Некорректные данные"))
         else:
             print(QtWidgets.QMessageBox.information(None, "Результат", "Заполните все поля"))
         name.clear()
@@ -127,7 +132,6 @@ with psycopg2.connect(**conn_params) as conn:
         window.show()
 
         app.exec()
-
 
 
 
